@@ -1,0 +1,54 @@
+<svg width="1280" height="620" viewBox="0 0 1280 620" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="620" rx="32" fill="url(#bg)"/>
+
+  <text x="88" y="86" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#0F172A">How it works</text>
+  <text x="88" y="122" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#475569">
+    Local rules first. No extra model call is needed for the main protection path.
+  </text>
+
+  <rect x="88" y="184" width="300" height="248" rx="28" fill="#0F172A"/>
+  <circle cx="144" cy="236" r="22" fill="#14B8A6"/>
+  <text x="144" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" fill="#052E2B">1</text>
+  <text x="184" y="234" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="white">Check prompt</text>
+  <text x="120" y="304" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#CBD5E1">Run a local check before send.</text>
+  <text x="120" y="338" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#CBD5E1">Read intent, risk type,</text>
+  <text x="120" y="368" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#CBD5E1">and policy context.</text>
+
+  <path d="M418 308H518" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M502 288L534 308L502 328" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="534" y="184" width="300" height="248" rx="28" fill="#ECFCCB" stroke="#84CC16"/>
+  <circle cx="590" cy="236" r="22" fill="#84CC16"/>
+  <text x="590" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" fill="#365314">2</text>
+  <text x="630" y="234" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#365314">Score risk</text>
+  <text x="566" y="304" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#3F6212">LOW / NONE: allow</text>
+  <text x="566" y="338" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#3F6212">MEDIUM / HIGH: block</text>
+  <text x="566" y="372" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#3F6212">Offer a safer rewrite if blocked.</text>
+
+  <path d="M864 308H964" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M948 288L980 308L948 328" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="980" y="184" width="212" height="248" rx="28" fill="white" stroke="#CBD5E1"/>
+  <circle cx="1036" cy="236" r="22" fill="#38BDF8"/>
+  <text x="1036" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="800" fill="#082F49">3</text>
+  <text x="1076" y="234" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="800" fill="#0F172A">Decide</text>
+
+  <rect x="1010" y="286" width="152" height="62" rx="18" fill="#FEF2F2" stroke="#EF4444"/>
+  <text x="1086" y="313" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#991B1B">Block</text>
+  <text x="1086" y="337" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#B91C1C">MEDIUM / HIGH</text>
+
+  <rect x="1010" y="362" width="152" height="62" rx="18" fill="#F0FDF4" stroke="#22C55E"/>
+  <text x="1086" y="389" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#166534">Allow</text>
+  <text x="1086" y="413" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#15803D">LOW / NONE</text>
+
+  <text x="88" y="514" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#475569">
+    Use /audit-chat and /audit-chat history when you want a manual review.
+  </text>
+</svg>

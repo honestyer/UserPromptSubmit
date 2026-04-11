@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-  <img src="./assets/flow-v2.svg" alt="How Claude UserPrompt Guard works" width="100%" />
+  <img src="./assets/flow-v3.svg" alt="How Claude UserPrompt Guard works" width="100%" />
 </p>
 
 ---
