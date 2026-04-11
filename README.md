@@ -20,6 +20,7 @@
 
 <p align="center">
   <a href="#quick-start">Quick Start</a> •
+  <a href="./INSTALL.md">Beginner Install Guide</a> •
   <a href="#繁體中文">繁體中文</a> •
   <a href="#english">English</a>
 </p>
@@ -68,6 +69,10 @@ install.cmd
 ```
 
 After install, restart Claude Code once.
+
+Need a friendlier step-by-step guide for non-technical users?
+
+- [Beginner Install Guide](./INSTALL.md)
 
 ---
 
