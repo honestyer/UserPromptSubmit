@@ -1,6 +1,6 @@
 ---
 description: Audit recent Claude chat content for local policy risk
-argument-hint: Optional 'history'
+argument-hint: Optional 'history' or 'doctor'
 allowed-tools: Bash(python3:*)
 ---
 

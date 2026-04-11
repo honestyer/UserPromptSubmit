@@ -10,11 +10,15 @@ from collections import Counter
 from pathlib import Path
 
 
-VERSION = 1
+VERSION = 2
+CLAUDE_DIR = Path.home() / ".claude"
+HOOKS_DIR = CLAUDE_DIR / "hooks"
+COMMANDS_DIR = CLAUDE_DIR / "commands"
+SETTINGS_PATH = CLAUDE_DIR / "settings.json"
 CACHE_ROOT = Path.home() / ".claude" / "cache" / "chat-audit"
 SESSION_CACHE_DIR = CACHE_ROOT / "by-session"
 LATEST_CACHE_PATH = CACHE_ROOT / "latest.json"
-PROJECTS_ROOT = Path.home() / ".claude" / "projects"
+PROJECTS_ROOT = CLAUDE_DIR / "projects"
 EXCERPT_LIMIT = 240
 
 SEVERITY_ORDER = {"none": 0, "low": 1, "medium": 2, "high": 3}
@@ -585,6 +589,89 @@ def update_latest_cache(mode: str, session_id: str, cwd: str, transcript_path: s
     write_json(LATEST_CACHE_PATH, payload)
 
 
+def has_userprompt_hook(settings: dict) -> bool:
+    hooks = settings.get("hooks")
+    if not isinstance(hooks, dict):
+        return False
+    entries = hooks.get("UserPromptSubmit")
+    if not isinstance(entries, list):
+        return False
+    for entry in entries:
+        hook_list = entry.get("hooks", [])
+        if not isinstance(hook_list, list):
+            continue
+        for hook in hook_list:
+            command = str(hook.get("command", ""))
+            normalized = command.replace('"', "").replace("'", "")
+            if hook.get("type") == "command" and "claude_chat_audit.py" in normalized and normalized.strip().endswith("hook-user"):
+                return True
+    return False
+
+
+def report_doctor() -> int:
+    ensure_dirs()
+    settings = load_json(SETTINGS_PATH)
+    settings_ok = isinstance(settings, dict)
+    hook_file = HOOKS_DIR / "claude_chat_audit.py"
+    command_file = COMMANDS_DIR / "audit-chat.md"
+    transcripts = list(PROJECTS_ROOT.rglob("*.jsonl")) if PROJECTS_ROOT.exists() else []
+    latest_cache = load_json(LATEST_CACHE_PATH)
+
+    checks = [
+        ("Hook 文件", hook_file.exists(), str(hook_file)),
+        ("命令文件", command_file.exists(), str(command_file)),
+        ("settings.json 可读", settings_ok, str(SETTINGS_PATH)),
+        ("UserPromptSubmit hook 已接入", settings_ok and has_userprompt_hook(settings if isinstance(settings, dict) else {}), "settings.json -> hooks.UserPromptSubmit"),
+        ("缓存目录", CACHE_ROOT.exists(), str(CACHE_ROOT)),
+    ]
+
+    failures = 0
+    warnings = 0
+    lines = ["Claude UserPrompt Guard Doctor", ""]
+    for label, ok, detail in checks:
+        if ok:
+            prefix = "[OK]"
+        else:
+            prefix = "[FAIL]"
+            failures += 1
+        lines.append(f"{prefix} {label}: {detail}")
+
+    if transcripts:
+        lines.append(f"[OK] Transcript 数量: {len(transcripts)}")
+    else:
+        lines.append("[WARN] Transcript 数量: 0（如果你刚装完，还没开始聊天，这属于正常情况）")
+        warnings += 1
+
+    if isinstance(latest_cache, dict) and latest_cache.get("updated_at"):
+        lines.append(f"[OK] 最近审计缓存: {LATEST_CACHE_PATH}")
+    else:
+        lines.append("[WARN] 最近审计缓存: 暂无（先发一条消息，或手动运行 /audit-chat）")
+        warnings += 1
+
+    lines.extend(
+        [
+            "",
+            "建议:",
+            "1. 安装后先重启 Claude Code。",
+            "2. 发送一条明显高风险的测试问法，确认会在发送前被拦截。",
+            "3. 如需查看明细，运行 /audit-chat 或 /audit-chat history。",
+        ]
+    )
+
+    if failures:
+        lines.append("")
+        lines.append(f"结果: {failures} 项失败，{warnings} 项警告。")
+    elif warnings:
+        lines.append("")
+        lines.append(f"结果: 无失败，{warnings} 项警告。")
+    else:
+        lines.append("")
+        lines.append("结果: 所有关键检查已通过。")
+
+    print("\n".join(lines))
+    return 0
+
+
 def highest_severity(findings: list[dict]) -> str:
     if not findings:
         return "none"
@@ -842,7 +929,7 @@ def main() -> int:
     subparsers.add_parser("hook-stop")
 
     report_parser = subparsers.add_parser("report")
-    report_parser.add_argument("mode", nargs="?", choices=["latest", "history"], default="latest")
+    report_parser.add_argument("mode", nargs="?", choices=["latest", "history", "doctor"], default="latest")
     report_parser.add_argument("--cwd", default=os.getcwd())
 
     args = parser.parse_args()
@@ -854,6 +941,8 @@ def main() -> int:
     if args.command == "report":
         if args.mode == "history":
             return report_history()
+        if args.mode == "doctor":
+            return report_doctor()
         return report_latest(args.cwd)
     return 1
 

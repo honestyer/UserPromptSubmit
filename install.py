@@ -12,6 +12,7 @@ CLAUDE_DIR = Path.home() / ".claude"
 HOOKS_DIR = CLAUDE_DIR / "hooks"
 COMMANDS_DIR = CLAUDE_DIR / "commands"
 SETTINGS_PATH = CLAUDE_DIR / "settings.json"
+SETTINGS_BACKUP_PATH = CLAUDE_DIR / "settings.userprompt-guard.backup.json"
 
 
 def ensure_dirs() -> None:
@@ -31,6 +32,15 @@ def load_settings() -> dict:
 def write_settings(settings: dict) -> None:
     SETTINGS_PATH.parent.mkdir(parents=True, exist_ok=True)
     SETTINGS_PATH.write_text(json.dumps(settings, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+
+def backup_settings_if_needed() -> Path | None:
+    if not SETTINGS_PATH.exists():
+        return None
+    if SETTINGS_BACKUP_PATH.exists():
+        return None
+    shutil.copy2(SETTINGS_PATH, SETTINGS_BACKUP_PATH)
+    return SETTINGS_BACKUP_PATH
 
 
 def hook_script_target() -> Path:
@@ -60,7 +70,7 @@ def audit_chat_markdown() -> str:
     script_path = command_path_literal(hook_script_target())
     return f"""---
 description: Audit recent Claude chat content for local policy risk
-argument-hint: Optional 'history'
+argument-hint: Optional 'history' or 'doctor'
 allowed-tools: Bash(python:*), Bash(python3:*)
 ---
 
@@ -112,11 +122,15 @@ def install_userprompt_hook(settings: dict) -> dict:
 
 def main() -> int:
     ensure_dirs()
+    backup_path = backup_settings_if_needed()
     install_files()
     settings = install_userprompt_hook(load_settings())
     write_settings(settings)
     print("Installed Claude UserPrompt Guard.")
     print(f"Hook command: {hook_command()}")
+    if backup_path:
+        print(f"Settings backup: {backup_path}")
+    print("Doctor check: /audit-chat doctor")
     print("Restart Claude Code to load the new hook.")
     return 0
 

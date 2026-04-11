@@ -10,6 +10,10 @@ If you just want the fastest path:
 4. Restart Claude Code
 5. Test with one risky prompt and confirm it gets blocked
 
+<p align="center">
+  <img src="./assets/install-demo.gif" alt="30 second install demo" width="100%" />
+</p>
+
 ---
 
 ## 简体中文
@@ -103,6 +107,8 @@ bash install.sh
 ```text
 Installed Claude UserPrompt Guard.
 Hook command: python3 ".../claude_chat_audit.py" hook-user
+Settings backup: ~/.claude/settings.userprompt-guard.backup.json
+Doctor check: /audit-chat doctor
 Restart Claude Code to load the new hook.
 ```
 
@@ -158,10 +164,11 @@ install.cmd
 你也可以手动运行：
 
 ```text
+/audit-chat doctor
 /audit-chat
 ```
 
-如果这个命令能正常工作，说明命令文件也已经装好了。
+如果 `doctor` 和 `/audit-chat` 都能正常工作，说明安装基本就成功了。
 
 ---
 
@@ -174,6 +181,10 @@ install.cmd
 - 并修改 `~/.claude/settings.json`
 
 它是**追加 hook**，不是粗暴覆盖整个配置。
+
+如果你原本就有 `settings.json`，安装器首次运行时还会额外备份一份：
+
+- `~/.claude/settings.userprompt-guard.backup.json`
 
 ---
 
@@ -304,6 +315,7 @@ Try a clearly risky operational prompt and confirm it gets blocked before send.
 You can also run:
 
 ```text
+/audit-chat doctor
 /audit-chat
 ```
 

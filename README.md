@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero-zh.svg" alt="Claude UserPrompt Guard 中文封面" width="100%" />
+  <img src="./assets/hero-zh.png" alt="Claude UserPrompt Guard 中文封面" width="100%" />
 </p>
 
 <p align="center">
@@ -30,15 +30,15 @@
 ## Preview
 
 <p align="center">
-  <img src="./assets/demo-block.svg" alt="Blocked prompt to safe rewrite demo" width="100%" />
+  <img src="./assets/demo-block.png" alt="Blocked prompt to safe rewrite demo" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/demo-audit.svg" alt="Local audit report demo" width="100%" />
+  <img src="./assets/demo-audit.png" alt="Local audit report demo" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/flow-v3.svg" alt="How Claude UserPrompt Guard works" width="100%" />
+  <img src="./assets/flow-v3.png" alt="How Claude UserPrompt Guard works" width="100%" />
 </p>
 
 ---
@@ -69,6 +69,18 @@ install.cmd
 ```
 
 After install, restart Claude Code once.
+
+Then verify the setup:
+
+```text
+/audit-chat doctor
+```
+
+## Install In 30 Seconds
+
+<p align="center">
+  <img src="./assets/install-demo.gif" alt="30 second install demo" width="100%" />
+</p>
 
 Need a friendlier step-by-step guide for non-technical users?
 
@@ -170,6 +182,13 @@ Need a friendlier step-by-step guide for non-technical users?
 - 想幫團隊加一層本地 prompt 護欄的人
 - 想把 Claude Code 用得更穩而不是更冒險的人
 
+### 它不會做什麼
+
+- 不會把你的聊天內容上傳到第三方服務
+- 不會替 Anthropic 後台做真正的封號判定
+- 不會保證 100% 不誤判
+- 不會替你執行任何繞過規則、共享帳號或高風險操作
+
 ### 常見問題
 
 <details>
@@ -229,6 +248,13 @@ Then it gives you a safer, analysis-first rewrite instead of a dead end.
   Works on macOS and Windows
 - **Local-first design**
   No separate cloud relay required for the core audit flow
+
+### What It Will Not Do
+
+- It will not upload your chat data to a third-party service
+- It is not Anthropic's internal enforcement engine
+- It cannot guarantee zero false positives
+- It will not help carry out bypasses, account evasion, or other risky actions
 
 ### Before / After
 
@@ -299,6 +325,13 @@ For detailed reports:
 - `commands/audit-chat.md`
 - `install.sh` / `install.ps1` / `install.cmd`
 - `uninstall.sh` / `uninstall.ps1` / `uninstall.cmd`
+
+## Media Assets
+
+- `assets/social-preview.png`
+- `assets/install-demo.gif`
+- `assets/hero-zh.png`
+- `assets/flow-v3.png`
 
 ## License
 
