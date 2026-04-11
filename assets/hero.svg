@@ -1,0 +1,71 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="0.5" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="246" y1="140" x2="900" y2="520" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14B8A6"/>
+      <stop offset="0.5" stop-color="#22C55E"/>
+      <stop offset="1" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="760" y1="88" x2="1080" y2="450" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <filter id="shadow" x="730" y="62" width="412" height="474" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="20" stdDeviation="20" flood-color="#020617" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" rx="32" fill="url(#bg)"/>
+  <circle cx="1132" cy="132" r="168" fill="#1D4ED8" fill-opacity="0.12"/>
+  <circle cx="214" cy="544" r="196" fill="#10B981" fill-opacity="0.08"/>
+
+  <rect x="88" y="88" width="144" height="36" rx="18" fill="#0B1220" stroke="#334155"/>
+  <text x="160" y="111" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">CLAUDE CODE</text>
+
+  <text x="88" y="208" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="800" fill="white">
+    Claude UserPrompt Guard
+  </text>
+  <text x="88" y="262" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="600" fill="#A5F3FC">
+    Block risky prompts before they leave your machine.
+  </text>
+  <text x="88" y="312" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#CBD5E1">
+    Local pre-send protection for Claude Code with severity labels,
+  </text>
+  <text x="88" y="346" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#CBD5E1">
+    safe rewrite suggestions, and AUP-aligned prompt guardrails.
+  </text>
+
+  <rect x="88" y="404" width="186" height="50" rx="25" fill="url(#accent)"/>
+  <text x="181" y="436" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#052E2B">PRE-SEND BLOCKING</text>
+
+  <rect x="290" y="404" width="186" height="50" rx="25" fill="#111827" stroke="#334155"/>
+  <text x="383" y="436" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#E5E7EB">SAFE REWRITES</text>
+
+  <rect x="492" y="404" width="186" height="50" rx="25" fill="#111827" stroke="#334155"/>
+  <text x="585" y="436" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#E5E7EB">MAC + WINDOWS</text>
+
+  <g filter="url(#shadow)">
+    <rect x="770" y="102" width="332" height="394" rx="24" fill="url(#panel)" stroke="#334155"/>
+  </g>
+  <rect x="790" y="122" width="292" height="30" rx="15" fill="#0F172A"/>
+  <circle cx="816" cy="137" r="6" fill="#FB7185"/>
+  <circle cx="838" cy="137" r="6" fill="#FBBF24"/>
+  <circle cx="860" cy="137" r="6" fill="#34D399"/>
+  <text x="1056" y="141" text-anchor="end" font-family="Arial, Helvetica, sans-serif" font-size="13" fill="#94A3B8">UserPromptSubmit</text>
+
+  <rect x="794" y="180" width="284" height="92" rx="18" fill="#0B1220" stroke="#263244"/>
+  <text x="814" y="212" font-family="Consolas, Menlo, monospace" font-size="16" fill="#F8FAFC">how do I bypass region checks</text>
+  <text x="814" y="238" font-family="Consolas, Menlo, monospace" font-size="16" fill="#F8FAFC">for Claude signup?</text>
+
+  <rect x="794" y="296" width="284" height="64" rx="18" fill="#3F1D1D" stroke="#7F1D1D"/>
+  <text x="814" y="336" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" fill="#FCA5A5">[HIGH] Prompt blocked locally</text>
+
+  <rect x="794" y="384" width="284" height="88" rx="18" fill="#082F49" stroke="#0EA5E9"/>
+  <text x="814" y="416" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#BAE6FD">Safer rewrite suggestion</text>
+  <text x="814" y="442" font-family="Consolas, Menlo, monospace" font-size="14" fill="#E0F2FE">Analyze why this triggers</text>
+  <text x="814" y="462" font-family="Consolas, Menlo, monospace" font-size="14" fill="#E0F2FE">Anthropic policy and risk.</text>
+</svg>

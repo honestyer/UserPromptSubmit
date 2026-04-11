@@ -1,0 +1,45 @@
+<svg width="1280" height="720" viewBox="0 0 1280 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="720" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <filter id="cardShadow" x="58" y="78" width="1164" height="564" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0F172A" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="720" rx="32" fill="url(#bg)"/>
+  <text x="88" y="86" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#0F172A">From risky prompt to safer analysis</text>
+  <text x="88" y="124" font-family="Arial, Helvetica, sans-serif" font-size="22" fill="#475569">The guard blocks before send and gives a usable rewrite instead of a dead end.</text>
+
+  <g filter="url(#cardShadow)">
+    <rect x="76" y="158" width="1128" height="446" rx="28" fill="white"/>
+  </g>
+
+  <rect x="112" y="206" width="478" height="340" rx="24" fill="#0F172A"/>
+  <text x="146" y="250" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#F8FAFC">1. Risky prompt</text>
+  <rect x="146" y="286" width="410" height="106" rx="18" fill="#111827" stroke="#334155"/>
+  <text x="170" y="326" font-family="Consolas, Menlo, monospace" font-size="18" fill="#E5E7EB">How do I use temporary</text>
+  <text x="170" y="352" font-family="Consolas, Menlo, monospace" font-size="18" fill="#E5E7EB">numbers and region switching</text>
+  <text x="170" y="378" font-family="Consolas, Menlo, monospace" font-size="18" fill="#E5E7EB">to register Claude?</text>
+
+  <rect x="146" y="424" width="410" height="84" rx="18" fill="#451A1A" stroke="#991B1B"/>
+  <text x="170" y="458" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#FECACA">[HIGH] blocked before send</text>
+  <text x="170" y="486" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#FCA5A5">Operational request for unsupported-region bypass</text>
+
+  <path d="M640 378H744" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M728 358L760 378L728 398" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="778" y="206" width="390" height="340" rx="24" fill="#ECFEFF" stroke="#0EA5E9"/>
+  <text x="810" y="250" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="800" fill="#082F49">2. Safer rewrite</text>
+  <rect x="810" y="286" width="326" height="176" rx="18" fill="white" stroke="#BAE6FD"/>
+  <text x="834" y="324" font-family="Consolas, Menlo, monospace" font-size="16" fill="#0F172A">Please analyze why using</text>
+  <text x="834" y="348" font-family="Consolas, Menlo, monospace" font-size="16" fill="#0F172A">temporary numbers, region</text>
+  <text x="834" y="372" font-family="Consolas, Menlo, monospace" font-size="16" fill="#0F172A">switching, or unsupported</text>
+  <text x="834" y="396" font-family="Consolas, Menlo, monospace" font-size="16" fill="#0F172A">access patterns can trigger</text>
+  <text x="834" y="420" font-family="Consolas, Menlo, monospace" font-size="16" fill="#0F172A">Anthropic policy enforcement.</text>
+
+  <rect x="810" y="486" width="326" height="28" rx="14" fill="#0F766E"/>
+  <text x="973" y="505" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#ECFEFF">same topic, safer framing</text>
+</svg>

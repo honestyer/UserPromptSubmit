@@ -1,0 +1,43 @@
+<svg width="1280" height="560" viewBox="0 0 1280 560" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="560" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#EEF2FF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="560" rx="32" fill="url(#bg)"/>
+  <text x="88" y="84" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" fill="#0F172A">How it works</text>
+  <text x="88" y="120" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#475569">Local rules first. No extra model call needed for the main protection path.</text>
+
+  <rect x="88" y="182" width="304" height="246" rx="28" fill="#0F172A"/>
+  <circle cx="146" cy="236" r="24" fill="#14B8A6"/>
+  <text x="146" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#052E2B">1</text>
+  <text x="190" y="244" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="white">UserPromptSubmit</text>
+  <text x="124" y="298" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#CBD5E1">Prompt is inspected locally before send.</text>
+  <text x="124" y="332" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#CBD5E1">The guard looks for operational intent,</text>
+  <text x="124" y="360" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#CBD5E1">risk category, and policy context.</text>
+
+  <path d="M420 304H534" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M518 284L550 304L518 324" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="550" y="182" width="304" height="246" rx="28" fill="#ECFCCB" stroke="#84CC16"/>
+  <circle cx="608" cy="236" r="24" fill="#84CC16"/>
+  <text x="608" y="244" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#365314">2</text>
+  <text x="652" y="244" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#365314">Severity scoring</text>
+  <text x="586" y="298" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#3F6212">LOW or NONE: allow</text>
+  <text x="586" y="332" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#3F6212">MEDIUM or HIGH: block</text>
+  <text x="586" y="366" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#3F6212">Then generate a safer rewrite suggestion.</text>
+
+  <path d="M882 304H996" stroke="#0F172A" stroke-width="6" stroke-linecap="round"/>
+  <path d="M980 284L1012 304L980 324" stroke="#0F172A" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="1012" y="182" width="180" height="110" rx="24" fill="#FEF2F2" stroke="#EF4444"/>
+  <text x="1102" y="226" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#991B1B">Block</text>
+  <text x="1102" y="254" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#B91C1C">MEDIUM / HIGH</text>
+
+  <rect x="1012" y="318" width="180" height="110" rx="24" fill="#F0FDF4" stroke="#22C55E"/>
+  <text x="1102" y="362" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#166534">Allow</text>
+  <text x="1102" y="390" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" fill="#15803D">LOW / NONE</text>
+
+  <text x="88" y="492" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#475569">Optional manual review remains available through /audit-chat and /audit-chat history.</text>
+</svg>
