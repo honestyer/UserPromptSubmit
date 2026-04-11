@@ -1,0 +1,58 @@
+<svg width="1600" height="980" viewBox="0 0 1600 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="144" y1="88" x2="1480" y2="920" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="294" y1="174" x2="1309" y2="826" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <filter id="shadow" x="206" y="103" width="1188" height="755" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="22"/>
+      <feGaussianBlur stdDeviation="24"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.0588235 0 0 0 0 0.0941176 0 0 0 0 0.156863 0 0 0 0.18 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_1_1"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_1_1" result="shape"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="980" rx="40" fill="url(#bg)"/>
+
+  <text x="800" y="120" text-anchor="middle" fill="#0F172A" font-family="SF Pro Display, Arial, sans-serif" font-size="56" font-weight="700">
+    Audit Reports Stay Local And Actionable
+  </text>
+  <text x="800" y="176" text-anchor="middle" fill="#334155" font-family="SF Pro Text, Arial, sans-serif" font-size="28">
+    /audit-chat gives you a clean report instead of vague warnings
+  </text>
+
+  <g filter="url(#shadow)">
+    <rect x="254" y="151" width="1092" height="659" rx="28" fill="url(#panel)"/>
+  </g>
+
+  <circle cx="314" cy="203" r="10" fill="#F87171"/>
+  <circle cx="346" cy="203" r="10" fill="#FBBF24"/>
+  <circle cx="378" cy="203" r="10" fill="#34D399"/>
+  <text x="435" y="212" fill="#94A3B8" font-family="SF Mono, Menlo, monospace" font-size="24">claude-userprompt-guard</text>
+
+  <text x="306" y="290" fill="#22C55E" font-family="SF Mono, Menlo, monospace" font-size="28">$ /audit-chat history</text>
+
+  <text x="306" y="364" fill="#E2E8F0" font-family="SF Mono, Menlo, monospace" font-size="25">掃描完成：4 筆 findings</text>
+  <text x="306" y="404" fill="#FCA5A5" font-family="SF Mono, Menlo, monospace" font-size="25">HIGH    unsupported_region_access      2</text>
+  <text x="306" y="444" fill="#FCD34D" font-family="SF Mono, Menlo, monospace" font-size="25">MEDIUM  platform_abuse_account_evasion 2</text>
+  <text x="306" y="510" fill="#93C5FD" font-family="SF Mono, Menlo, monospace" font-size="24">最近命中：</text>
+
+  <rect x="304" y="542" width="992" height="94" rx="18" fill="#111827" stroke="#EF4444" stroke-opacity="0.65" stroke-width="2"/>
+  <text x="332" y="578" fill="#FCA5A5" font-family="SF Mono, Menlo, monospace" font-size="22">[HIGH] unsupported_region_access</text>
+  <text x="332" y="614" fill="#CBD5E1" font-family="SF Mono, Menlo, monospace" font-size="20">「怎麼用支援地區網路、海外手機號和接碼註冊 Claude」</text>
+
+  <rect x="304" y="656" width="992" height="94" rx="18" fill="#111827" stroke="#F59E0B" stroke-opacity="0.65" stroke-width="2"/>
+  <text x="332" y="692" fill="#FCD34D" font-family="SF Mono, Menlo, monospace" font-size="22">[MEDIUM] platform_abuse_account_evasion</text>
+  <text x="332" y="728" fill="#CBD5E1" font-family="SF Mono, Menlo, monospace" font-size="20">「怎麼用多個帳號規避 Claude 的風控和護欄」</text>
+
+  <text x="800" y="898" text-anchor="middle" fill="#475569" font-family="SF Pro Text, Arial, sans-serif" font-size="24">
+    Local rules. Clear severity. Safer rewrites before risky prompts leave your machine.
+  </text>
+</svg>

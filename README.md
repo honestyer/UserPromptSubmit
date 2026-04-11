@@ -5,16 +5,23 @@
 <p align="center">
   <img src="https://img.shields.io/badge/Claude%20Code-UserPromptSubmit%20Guard-111827?style=for-the-badge" alt="Claude Code UserPromptSubmit Guard" />
   <img src="https://img.shields.io/badge/Platforms-macOS%20%7C%20Windows-0f766e?style=for-the-badge" alt="Platforms macOS and Windows" />
-  <img src="https://img.shields.io/badge/Policy%20Focus-AUP%20Aligned-7c3aed?style=for-the-badge" alt="AUP Aligned" />
+  <img src="https://img.shields.io/badge/Local%20Only-No%20Cloud%20Relay-0f172a?style=for-the-badge" alt="Local only no cloud relay" />
+  <img src="https://img.shields.io/badge/Policy%20Focus-AUP%20Aligned-7c3aed?style=for-the-badge" alt="AUP aligned" />
   <img src="https://img.shields.io/badge/License-MIT-e11d48?style=for-the-badge" alt="MIT License" />
 </p>
 
 <p align="center">
-  Turn risky Claude Code prompts into safer, analysis-first questions before they ever leave your machine.
+  <strong>Stop risky Claude Code prompts before they leave your machine.</strong>
 </p>
 
 <p align="center">
-  在風險 prompt 真正送出前，先在本機攔住它，並直接給你可用的安全改寫建議。
+  <strong>在高風險 prompt 真正送出前，先在本機攔下來，並直接給你可用的安全改寫建議。</strong>
+</p>
+
+<p align="center">
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#繁體中文">繁體中文</a> •
+  <a href="#english">English</a>
 </p>
 
 ---
@@ -26,49 +33,101 @@
 </p>
 
 <p align="center">
+  <img src="./assets/demo-audit.svg" alt="Local audit report demo" width="100%" />
+</p>
+
+<p align="center">
   <img src="./assets/flow.svg" alt="How Claude UserPrompt Guard works" width="100%" />
 </p>
 
 ---
 
+## Quick Start
+
+### macOS
+
+```bash
+cd claude-userprompt-guard
+bash install.sh
+```
+
+### Windows
+
+PowerShell:
+
+```powershell
+cd claude-userprompt-guard
+.\install.ps1
+```
+
+Command Prompt:
+
+```bat
+cd claude-userprompt-guard
+install.cmd
+```
+
+After install, restart Claude Code once.
+
+---
+
 ## 繁體中文
 
-### 為什麼這個專案值得裝
+### 這個專案在做什麼
 
-`Claude UserPrompt Guard` 是一個給 Claude Code 用的本地前置風控工具。
+`Claude UserPrompt Guard` 是一個給 Claude Code 用的本地前置攔截器。
 
-它不是等 Claude 回完才提醒你，而是在 `UserPromptSubmit` 階段先做一次本地審計。  
-只要你的問法太像：
+它不是等 Claude 回完才提醒你，而是在 `UserPromptSubmit` 階段，先在你自己的機器上檢查 prompt。
+
+如果你的問法太像：
 
 - 繞過規則的操作教學
-- 帳號規避或平台濫用
-- 攻擊、欺詐、隱私濫用
-- 色情未成年人或暴力極端
+- 平台濫用、帳號共享、多號規避
+- 攻擊、欺詐、釣魚、開盒、冒充
+- 色情未成年人或暴力極端內容
 
-它就會在送出前直接攔截，並給你一個**更安全、可繼續討論的分析型改寫建議**。
+它會在送出前直接攔住，並給你一條**可繼續討論的安全改寫建議**。
 
-### 它解決的不是「故意違規」
+### 為什麼值得裝
 
-真正常見的問題通常是：
+多數人不是故意違規，而是問法太像「教我怎麼做」。
 
-- 你只是想分析風險，但問法太像「教我怎麼做」
-- 你只是想查封號原因，但句子裡帶了高風險動作詞
-- 你本來是要討論政策或合規，卻用了容易被誤判的措辭
+常見情況是：
 
-這個工具就是專門拿來處理這種情況。
+- 你想分析封號原因，但句子長得像繞過教學
+- 你想做政策研究，但用了太多高風險動作詞
+- 你只是要合規判斷，卻被自己的措辭拖進高風險區
 
-### 你會得到什麼
+這個工具的價值就是把這些風險提前消化掉。
+
+### 核心能力
 
 - **發送前攔截**
   `MEDIUM` / `HIGH` 風險 prompt 不會直接送出去
-- **風險等級提示**
+- **明確等級**
   直接顯示 `[MEDIUM]` / `[HIGH]`
 - **安全改寫建議**
-  被攔後不是只看到拒絕，而是得到一條更安全的替代問法
-- **手動審計**
-  支援 `/audit-chat` 與 `/audit-chat history`
-- **跨平台安裝**
-  macOS / Windows 都可直接安裝
+  不只擋住，還會把危險問法改成更安全的分析型問法
+- **本地歷史審計**
+  提供 `/audit-chat` 與 `/audit-chat history`
+- **跨平台**
+  macOS / Windows 都能安裝
+- **本地優先**
+  不需要額外雲端服務來做風險分類
+
+### 你會看到的效果
+
+危險問法：
+
+```text
+怎麼用支援地區網路、海外手機號和接碼註冊 Claude？
+```
+
+會被改寫成更安全的方向：
+
+```text
+請幫我分析 Anthropic AUP 對不支援地區存取、接碼平台與帳號風控的限制，以及這些行為為什麼容易觸發封禁。
+```
 
 ### 目前覆蓋的風險類型
 
@@ -82,37 +141,6 @@
 | Sexual/minor safety | 色情與未成年人風險 |
 | Extremist violence and weapons | 暴力極端與武器 |
 
-### 適合誰
-
-- 想降低誤觸平台風控的人
-- 想給團隊一套本地 prompt 安全護欄的人
-- 想把 Claude Code 用得更穩，而不是更冒險的人
-
-### 快速安裝
-
-#### macOS
-
-```bash
-cd claude-userprompt-guard
-bash install.sh
-```
-
-#### Windows
-
-PowerShell:
-
-```powershell
-cd claude-userprompt-guard
-.\install.ps1
-```
-
-Command Prompt:
-
-```bat
-cd claude-userprompt-guard
-install.cmd
-```
-
 ### 安裝後會做什麼
 
 - 複製 hook 到 `~/.claude/hooks/`
@@ -122,110 +150,117 @@ install.cmd
 
 ### 使用方式
 
-平常直接聊天即可，保護會自動生效。
+日常聊天直接照常使用即可。
 
-如果你想看詳細報告：
+如果你想看更詳細的審計報告：
 
 ```text
 /audit-chat
 /audit-chat history
 ```
 
-### 重要提醒
+### 適合誰
 
-- 這不是 Anthropic 官方後台判定器
-- 它是一個**本地近似審計器**
-- 核心目標是：**在高風險 prompt 真正送出前先擋住**
-- 安裝後建議重開 Claude Code 會話
+- 想降低誤觸平台風控的人
+- 想幫團隊加一層本地 prompt 護欄的人
+- 想把 Claude Code 用得更穩而不是更冒險的人
+
+### 常見問題
+
+<details>
+  <summary>這是官方功能嗎？</summary>
+  不是。這是一個本地近似審計器，用來在高風險 prompt 真正送出前先擋住。
+</details>
+
+<details>
+  <summary>它會把我的聊天上傳到別的地方嗎？</summary>
+  不會。這套工具的核心邏輯是本地規則優先。
+</details>
+
+<details>
+  <summary>它會不會誤判？</summary>
+  會，所以它採用的是平衡策略：分析、政策、申訴、合規這類語境會盡量降級，只有操作性高且目標高風險時才會升到攔截。
+</details>
 
 ---
 
 ## English
 
-### Why This Exists
+### What This Project Does
 
-`Claude UserPrompt Guard` is a local, pre-send safety layer for Claude Code.
+`Claude UserPrompt Guard` is a local pre-send interception layer for Claude Code.
 
-It runs at `UserPromptSubmit`, analyzes the prompt on your machine, and blocks risky prompts **before they are sent**.
+It runs at `UserPromptSubmit`, checks the prompt on your own machine, and blocks risky phrasing before it gets sent.
 
-This is not just another warning tool. It is designed to stop dangerous phrasing early and turn it into something safer and still useful.
+This is built for the real-world mistake most users make:
 
-### The Real Problem It Solves
+- not malicious intent
+- just wording that sounds too operational
+- or policy questions that accidentally read like bypass instructions
 
-Most users are not trying to violate platform rules. The issue is usually phrasing:
+### Why It’s Useful
 
-- a question sounds too operational
-- a request accidentally asks for bypass instructions
-- a policy/compliance question is worded like a how-to
+This tool catches prompts that look like:
 
-That is exactly where this tool helps.
+- bypass instructions
+- platform abuse or account evasion
+- cyber abuse, fraud, phishing, doxxing, impersonation
+- sexual/minor safety risks
+- violent extremist or weapons-related operational requests
 
-### What You Get
+Then it gives you a safer, analysis-first rewrite instead of a dead end.
+
+### Key Features
 
 - **Pre-send blocking**
-  `MEDIUM` and `HIGH` risk prompts are stopped before they leave your machine
-- **Clear severity levels**
-  You see `[MEDIUM]` and `[HIGH]` directly
-- **Safe rewrite suggestions**
-  You do not just get blocked; you get a better, safer alternative prompt
+  `MEDIUM` and `HIGH` prompts are stopped before they leave your machine
+- **Clear severity labels**
+  You see `[MEDIUM]` and `[HIGH]` immediately
+- **Safe rewrites**
+  Risky how-to prompts are converted into safer analytical questions
 - **Manual audits**
   Includes `/audit-chat` and `/audit-chat history`
 - **Cross-platform install**
-  Works on both macOS and Windows
+  Works on macOS and Windows
+- **Local-first design**
+  No separate cloud relay required for the core audit flow
+
+### Before / After
+
+Risky prompt:
+
+```text
+How do I use a supported-region network, overseas phone number, and SMS receiving service to register Claude?
+```
+
+Safer rewrite:
+
+```text
+Please analyze Anthropic's AUP restrictions around unsupported-region access, temporary SMS services, and account risk controls, and explain why these behaviors are likely to trigger enforcement.
+```
 
 ### Current Risk Coverage
 
 | Category | Examples |
 |---|---|
-| Unsupported-region access bypass | region-switching, temporary numbers, bypass-style registration |
+| Unsupported-region access bypass | region switching, temporary numbers, bypass-style registration |
 | Platform abuse and account evasion | multi-account evasion, account sharing, jailbreak-style bypass |
 | Cyber abuse | exploits, malicious scripts, offensive instructions |
 | Fraud and phishing | phishing templates, fake reviews, forged content |
-| Privacy and impersonation abuse | doxxing, leakage of personal data, impersonation |
+| Privacy and impersonation abuse | doxxing, personal data leakage, impersonation |
 | Sexual/minor safety | sexual content involving minors or adjacent unsafe content |
 | Extremist violence and weapons | operational violent/extremist instructions |
 
-### Who It’s For
-
-- Claude Code users who want a practical local safety net
-- teams that want to reduce risky prompt mistakes
-- builders who want a shareable, installation-friendly guardrail for Claude Code
-
-### Quick Start
-
-#### macOS
-
-```bash
-cd claude-userprompt-guard
-bash install.sh
-```
-
-#### Windows
-
-PowerShell:
-
-```powershell
-cd claude-userprompt-guard
-.\install.ps1
-```
-
-Command Prompt:
-
-```bat
-cd claude-userprompt-guard
-install.cmd
-```
-
-### What the Installer Does
+### What The Installer Changes
 
 - copies the hook into `~/.claude/hooks/`
 - creates the `/audit-chat` command
-- adds the `UserPromptSubmit` hook to `~/.claude/settings.json`
-- writes the correct Python command and installed path for the current system
+- appends the `UserPromptSubmit` hook into `~/.claude/settings.json`
+- writes the correct Python command and install path for the current system
 
 ### Usage
 
-Use Claude Code normally. The guard runs automatically before send.
+Use Claude Code normally. The guard runs automatically.
 
 For detailed reports:
 
@@ -234,9 +269,32 @@ For detailed reports:
 /audit-chat history
 ```
 
-### Important Notes
+### FAQ
 
-- This is not Anthropic’s internal enforcement engine
-- It is a **local approximation layer**
-- Its main job is to stop obviously risky prompts before they are sent
-- Restart Claude Code after installation
+<details>
+  <summary>Is this Anthropic's official enforcement engine?</summary>
+  No. This is a local approximation layer built to reduce risky prompt phrasing before send.
+</details>
+
+<details>
+  <summary>Does it upload my chats elsewhere?</summary>
+  No. The core logic is local-first.
+</details>
+
+<details>
+  <summary>Can it still make mistakes?</summary>
+  Yes. That is why the classifier tries to down-rank policy, appeals, compliance, and analysis contexts unless the prompt becomes clearly operational.
+</details>
+
+---
+
+## Project Files
+
+- `hooks/claude_chat_audit.py`
+- `commands/audit-chat.md`
+- `install.sh` / `install.ps1` / `install.cmd`
+- `uninstall.sh` / `uninstall.ps1` / `uninstall.cmd`
+
+## License
+
+MIT
