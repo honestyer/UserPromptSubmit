@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero.svg" alt="Claude UserPrompt Guard hero" width="100%" />
+  <img src="./assets/hero-zh.svg" alt="Claude UserPrompt Guard 中文封面" width="100%" />
 </p>
 
 <p align="center">

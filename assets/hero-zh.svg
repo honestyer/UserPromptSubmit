@@ -1,0 +1,75 @@
+<svg width="1280" height="640" viewBox="0 0 1280 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1280" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0F172A"/>
+      <stop offset="0.5" stop-color="#111827"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="96" y1="452" x2="288" y2="452" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#14B8A6"/>
+      <stop offset="1" stop-color="#22C55E"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="834" y1="118" x2="1136" y2="486" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#0B1220"/>
+    </linearGradient>
+    <filter id="shadow" x="804" y="92" width="376" height="436" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#020617" flood-opacity="0.42"/>
+    </filter>
+  </defs>
+
+  <rect width="1280" height="640" rx="32" fill="url(#bg)"/>
+  <circle cx="1188" cy="120" r="160" fill="#3B82F6" fill-opacity="0.12"/>
+  <circle cx="148" cy="556" r="180" fill="#14B8A6" fill-opacity="0.1"/>
+
+  <rect x="96" y="88" width="148" height="38" rx="19" fill="#0B1220" stroke="#334155"/>
+  <text x="170" y="113" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#E2E8F0">CLAUDE CODE</text>
+
+  <text x="96" y="194" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="58" font-weight="800" fill="white">
+    Claude 提示词
+  </text>
+  <text x="96" y="260" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="58" font-weight="800" fill="white">
+    风控护栏
+  </text>
+
+  <text x="96" y="320" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="28" font-weight="700" fill="#A5F3FC">
+    高风险 prompt 还没发出前，先在本机拦下。
+  </text>
+  <text x="96" y="366" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="22" fill="#CBD5E1">
+    给 Claude Code 的本地前置保护，带风险等级、
+  </text>
+  <text x="96" y="400" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="22" fill="#CBD5E1">
+    安全改写建议和 AUP 对齐护栏。
+  </text>
+
+  <rect x="96" y="458" width="192" height="50" rx="25" fill="url(#accent)"/>
+  <text x="192" y="489" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="19" font-weight="800" fill="#052E2B">发前拦截</text>
+
+  <rect x="304" y="458" width="176" height="50" rx="25" fill="#111827" stroke="#334155"/>
+  <text x="392" y="489" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="19" font-weight="800" fill="#E5E7EB">安全改写</text>
+
+  <rect x="496" y="458" width="196" height="50" rx="25" fill="#111827" stroke="#334155"/>
+  <text x="594" y="489" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="19" font-weight="800" fill="#E5E7EB">Mac / Windows</text>
+
+  <g filter="url(#shadow)">
+    <rect x="834" y="118" width="316" height="392" rx="24" fill="url(#panel)" stroke="#334155"/>
+  </g>
+
+  <rect x="854" y="138" width="276" height="30" rx="15" fill="#0F172A"/>
+  <circle cx="880" cy="153" r="6" fill="#FB7185"/>
+  <circle cx="902" cy="153" r="6" fill="#FBBF24"/>
+  <circle cx="924" cy="153" r="6" fill="#34D399"/>
+  <text x="1106" y="157" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="13" fill="#94A3B8">送出前检查</text>
+
+  <rect x="868" y="192" width="248" height="94" rx="18" fill="#0B1220" stroke="#263244"/>
+  <text x="888" y="227" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="18" fill="#F8FAFC">怎么绕过地区限制</text>
+  <text x="888" y="257" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="18" fill="#F8FAFC">注册 Claude 账号？</text>
+
+  <rect x="868" y="308" width="248" height="64" rx="18" fill="#3F1D1D" stroke="#7F1D1D"/>
+  <text x="888" y="347" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="18" font-weight="800" fill="#FCA5A5">[高风险] 已在本地拦截</text>
+
+  <rect x="868" y="392" width="248" height="88" rx="18" fill="#082F49" stroke="#0EA5E9"/>
+  <text x="888" y="423" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="16" font-weight="700" fill="#BAE6FD">安全改写建议</text>
+  <text x="888" y="451" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="14" fill="#E0F2FE">请分析这类问法为何会触发</text>
+  <text x="888" y="473" font-family="'PingFang SC','Microsoft YaHei','Noto Sans SC',Arial,sans-serif" font-size="14" fill="#E0F2FE">Anthropic 的政策与风控。</text>
+</svg>
