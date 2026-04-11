@@ -10,10 +10,6 @@ If you just want the fastest path:
 4. Restart Claude Code
 5. Test with one risky prompt and confirm it gets blocked
 
-<p align="center">
-  <img src="./assets/install-demo.gif" alt="30 second install demo" width="100%" />
-</p>
-
 ---
 
 ## 简体中文

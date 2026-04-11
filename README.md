@@ -76,12 +76,6 @@ Then verify the setup:
 /audit-chat doctor
 ```
 
-## Install In 30 Seconds
-
-<p align="center">
-  <img src="./assets/install-demo.gif" alt="30 second install demo" width="100%" />
-</p>
-
 Need a friendlier step-by-step guide for non-technical users?
 
 - [Beginner Install Guide](./INSTALL.md)
@@ -329,7 +323,6 @@ For detailed reports:
 ## Media Assets
 
 - `assets/social-preview-wide.png`
-- `assets/install-demo.gif`
 - `assets/hero-zh-wide.png`
 - `assets/flow-v3-wide.png`
 
