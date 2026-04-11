@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/hero-zh.png" alt="Claude UserPrompt Guard 中文封面" width="100%" />
+  <img src="./assets/hero-zh-wide.png" alt="Claude UserPrompt Guard 中文封面" width="100%" />
 </p>
 
 <p align="center">
@@ -30,15 +30,15 @@
 ## Preview
 
 <p align="center">
-  <img src="./assets/demo-block.png" alt="Blocked prompt to safe rewrite demo" width="100%" />
+  <img src="./assets/demo-block-wide.png" alt="Blocked prompt to safe rewrite demo" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/demo-audit.png" alt="Local audit report demo" width="100%" />
+  <img src="./assets/demo-audit-wide.png" alt="Local audit report demo" width="100%" />
 </p>
 
 <p align="center">
-  <img src="./assets/flow-v3.png" alt="How Claude UserPrompt Guard works" width="100%" />
+  <img src="./assets/flow-v3-wide.png" alt="How Claude UserPrompt Guard works" width="100%" />
 </p>
 
 ---
@@ -328,10 +328,10 @@ For detailed reports:
 
 ## Media Assets
 
-- `assets/social-preview.png`
+- `assets/social-preview-wide.png`
 - `assets/install-demo.gif`
-- `assets/hero-zh.png`
-- `assets/flow-v3.png`
+- `assets/hero-zh-wide.png`
+- `assets/flow-v3-wide.png`
 
 ## License
 
